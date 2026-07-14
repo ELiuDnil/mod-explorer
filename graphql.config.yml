@@ -1,0 +1,4 @@
+schema:
+  - https://api-router.nexusmods.com/graphql:
+      headers:
+        apikey: ${NEXUS_SV_API_KEY}

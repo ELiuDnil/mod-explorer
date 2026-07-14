@@ -1,0 +1,31 @@
+query GetModsByGame(
+    $domain: String!
+    $offset: Int
+    $count: Int
+) {
+    mods(
+        filter: { gameDomainName: [{ value: $domain, op: EQUALS }] }
+        sort: [{ createdAt: { direction: ASC } }]
+        offset: $offset
+        count: $count
+    ) {
+        totalCount
+        nodes {
+            modId
+            uid
+            name
+            summary
+            description
+            version
+            author
+            downloads
+            endorsements
+            status
+            adultContent
+            createdAt
+            updatedAt
+            pictureUrl
+            category
+        }
+    }
+}
