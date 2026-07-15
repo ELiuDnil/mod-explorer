@@ -1,5 +1,6 @@
 package cn.selibert.dataCollector.storage.service;
 
+import cn.selibert.common.util.HashUtil;
 import cn.selibert.dataCollector.client.graphql.ModsQueryResult;
 import cn.selibert.dataCollector.storage.entity.RawMod;
 import cn.selibert.dataCollector.storage.repository.RawModRepository;
@@ -23,7 +24,7 @@ public class RawDataStore {
     private final ObjectMapper objectMapper;
 
     public void save(ModsQueryResult.ModDTO dto){
-        String newHash = computeHash(dto.getSummary(), dto.getDescription());
+        String newHash = HashUtil.computeHash(dto.getSummary(), dto.getDescription());
         RawMod db = rawModRepository.findById(dto.getModId()).orElse(null);
         if (db != null && newHash.equals(db.getContentHash())){
             db.setDownloads(dto.getDownloads());
@@ -54,19 +55,6 @@ public class RawDataStore {
         entity.setFetchedAt(Instant.now());
         entity.setProcessStatus(RawMod.ProcessStatus.PENDING);
         rawModRepository.save(entity);
-    }
-
-    private String computeHash(String summary, String description){
-        try {
-            String content = (summary == null ? "" : summary) + "|" + (description == null ? "" : description);
-            MessageDigest messageDigest = MessageDigest.getInstance("MD5");
-            byte[] digest = messageDigest.digest(content.getBytes(StandardCharsets.UTF_8));
-            StringBuilder sb = new StringBuilder();
-            for (byte b : digest) sb.append(String.format("%02x", b));
-            return sb.toString();
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("计算内容 hash 失败", e);
-        }
     }
 
     private String toJson(Object obj){
