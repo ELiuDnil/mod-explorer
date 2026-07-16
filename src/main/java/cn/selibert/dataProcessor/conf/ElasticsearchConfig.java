@@ -4,6 +4,7 @@ import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.json.jackson.JacksonJsonpMapper;
 import co.elastic.clients.transport.rest5_client.Rest5ClientTransport;
 import co.elastic.clients.transport.rest5_client.low_level.Rest5Client;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.message.BasicHeader;
@@ -19,6 +20,7 @@ import java.util.Base64;
 public class ElasticsearchConfig {
 
     private final ElasticsearchProperties elasticsearchProperties;
+    private final ObjectMapper objectMapper;
 
     @Bean(destroyMethod = "close")
     public ElasticsearchClient elasticsearchClient() {
@@ -35,7 +37,7 @@ public class ElasticsearchConfig {
 
         Rest5ClientTransport transport = new Rest5ClientTransport(
                 client,
-                new JacksonJsonpMapper()
+                new JacksonJsonpMapper(objectMapper)
         );
 
         return new ElasticsearchClient(transport);

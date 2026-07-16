@@ -1,7 +1,7 @@
 package cn.selibert.dataProcessor.step;
 
 import cn.selibert.common.util.CommonUtil;
-import cn.selibert.dataProcessor.document.ProcessorContext;
+import cn.selibert.dataProcessor.entity.ProcessorContext;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;

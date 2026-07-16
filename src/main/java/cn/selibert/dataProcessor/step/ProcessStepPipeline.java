@@ -1,6 +1,6 @@
 package cn.selibert.dataProcessor.step;
 
-import cn.selibert.dataProcessor.document.ProcessorContext;
+import cn.selibert.dataProcessor.entity.ProcessorContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

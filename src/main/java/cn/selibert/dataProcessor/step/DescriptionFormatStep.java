@@ -2,7 +2,7 @@ package cn.selibert.dataProcessor.step;
 
 import cn.selibert.common.util.BBCodeCleaner;
 import cn.selibert.dataCollector.storage.entity.RawMod;
-import cn.selibert.dataProcessor.document.ProcessorContext;
+import cn.selibert.dataProcessor.entity.ProcessorContext;
 import org.jsoup.Jsoup;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;

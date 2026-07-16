@@ -1,6 +1,6 @@
 package cn.selibert.dataProcessor.step;
 
-import cn.selibert.dataProcessor.document.ProcessorContext;
+import cn.selibert.dataProcessor.entity.ProcessorContext;
 
 public interface ProcessorStep {
 

@@ -1,10 +1,12 @@
-package cn.selibert.dataProcessor.document;
+package cn.selibert.dataProcessor.entity;
 
 import lombok.Data;
+import org.springframework.util.StringUtils;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Data
 public class ModProcessedDocument {
@@ -17,6 +19,7 @@ public class ModProcessedDocument {
     private String name;
     private String author;
     private String version;
+    private String summary;
 
     /**
      * Processor 输出
@@ -65,8 +68,24 @@ public class ModProcessedDocument {
 
     private Boolean adultContent;
 
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
+    private List<String> getSearchableTexts() {
+        return List.of(
+                this.name,
+                this.author,
+                this.summary,
+                this.cleanedDescription,
+                this.category
+        );
+    }
+
+    public String getSearchableText() {
+        return this.getSearchableTexts()
+                .stream()
+                .filter(StringUtils::hasLength)
+                .collect(Collectors.joining("\n"));
+    }
 }

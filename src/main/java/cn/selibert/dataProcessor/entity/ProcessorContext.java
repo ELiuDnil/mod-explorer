@@ -1,4 +1,4 @@
-package cn.selibert.dataProcessor.document;
+package cn.selibert.dataProcessor.entity;
 
 import cn.selibert.dataCollector.storage.entity.RawMod;
 import lombok.Data;
@@ -11,12 +11,11 @@ public class ProcessorContext {
 
     private final RawMod rawMod;
 
-    private final ModProcessedDocument modProcessedDocument;
+    private ModProcessedDocument modProcessedDocument;
 
     private final Map<String, String> attributes = new HashMap<>();
 
     public ProcessorContext(RawMod rawMod) {
         this.rawMod = rawMod;
-        this.modProcessedDocument = new ModProcessedDocument();
     }
 }
