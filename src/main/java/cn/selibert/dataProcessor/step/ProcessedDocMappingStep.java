@@ -16,7 +16,7 @@ public class ProcessedDocMappingStep implements ProcessorStep {
         RawMod mod = context.getRawMod();
 
         String formattedDescription = context.getAttributes().get(DescriptionFormatStep.ATTR_KEY);
-        double score = Math.log(mod.getDownloads());
+        double score = Math.log(Math.max(mod.getDownloads(), 1));
 
         ModProcessedDocument document = new ModProcessedDocument();
         document.setUid(mod.getUid());

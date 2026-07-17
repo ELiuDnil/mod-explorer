@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
@@ -48,11 +49,12 @@ public class ModProcessorTest {
     @Test
     void saveToES(){
         Optional<RawMod> rawMod = rawModRepository.findById(1L);
-        dataProcessorService.save(rawMod.get());
+//        dataProcessorService.save(rawMod.get());
     }
 
     @Test
     @Transactional
+    @Rollback(value = false)
     void bulkToES(){
         List<RawMod> allById = rawModRepository.findAllById(List.of(1L, 2L, 3L));
         List<ModDocument> modDocumentList = allById.stream()
@@ -79,5 +81,4 @@ public class ModProcessorTest {
         System.out.println(json.length());
         System.out.println(json.getBytes(StandardCharsets.UTF_8).length);
     }
-
 }

@@ -16,7 +16,17 @@ public interface RawModRepository extends JpaRepository<RawMod, Long> {
     @Query(value = """
             update RawMod m
             set m.processStatus = :status
-            where m.modId in :idList
+            where m.uid in :idList
             """)
-    void batchSetProcessStatus(@Param("idList") List<String> idList, @Param("status")RawMod.ProcessStatus status);
+    void batchSetProcessStatus(@Param("idList") List<String> idList, @Param("status") RawMod.ProcessStatus status);
+
+    @Query(value = """
+            select m
+            from RawMod m
+            where m.processStatus != :excludeStatus
+            and m.modId > :lastId
+            order by m.modId
+            limit :bulkSize
+            """)
+    List<RawMod> findTop500Mods(@Param("lastId") Long lastId, @Param("excludeStatus")RawMod.ProcessStatus excludeStatus, @Param("bulkSize") int bulkSize);
 }
